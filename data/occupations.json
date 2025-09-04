@@ -1,0 +1,136 @@
+[
+  {
+    "soc": "15-1252",
+    "title": "Software Developer",
+    "median_pay": "$132,000",
+    "outlook": "Much faster than average",
+    "summary": "Designs and builds applications and systems for users and businesses.",
+    "traits": [
+      "Analytical",
+      "Problem-Solving",
+      "Technical Aptitude",
+      "Scripting/Automation",
+      "Communication",
+      "Teamwork",
+      "Data Literacy",
+      "Documentation",
+      "UX Thinking",
+      "Process Improvement"
+    ]
+  },
+  {
+    "soc": "13-1111",
+    "title": "Management Analyst",
+    "median_pay": "$99,000",
+    "outlook": "Faster than average",
+    "summary": "Improves organizational efficiency using data and process methods.",
+    "traits": [
+      "Analytical",
+      "Process Improvement",
+      "Communication",
+      "Presentation",
+      "Project Management",
+      "Strategic Thinking",
+      "Quality Focus",
+      "Data Literacy",
+      "Systems Thinking",
+      "Documentation"
+    ]
+  },
+  {
+    "soc": "29-1141",
+    "title": "Registered Nurse",
+    "median_pay": "$86,000",
+    "outlook": "Faster than average",
+    "summary": "Provides and coordinates patient care and educates patients/public about health conditions.",
+    "traits": [
+      "Empathy",
+      "Communication",
+      "Problem-Solving",
+      "Patience",
+      "Listening",
+      "Documentation",
+      "Teamwork",
+      "Attention to Safety",
+      "Ethical Judgment",
+      "Resilience"
+    ]
+  },
+  {
+    "soc": "17-2141",
+    "title": "Mechanical Engineer",
+    "median_pay": "$100,000",
+    "outlook": "Average",
+    "summary": "Designs, develops, builds, and tests mechanical devices and sensors.",
+    "traits": [
+      "Analytical",
+      "Design Sense",
+      "Numeracy",
+      "Technical Aptitude",
+      "Problem-Solving",
+      "Quality Focus",
+      "Research",
+      "Process Improvement",
+      "Documentation",
+      "Hands-On"
+    ]
+  },
+  {
+    "soc": "43-4051",
+    "title": "Customer Service Representative",
+    "median_pay": "$41,000",
+    "outlook": "Average",
+    "summary": "Interacts with customers to handle complaints, process orders, and provide information.",
+    "traits": [
+      "Communication",
+      "Service Orientation",
+      "Empathy",
+      "Listening",
+      "Conflict Resolution",
+      "Patience",
+      "Customer Focus",
+      "Organized",
+      "Time Management",
+      "Documentation"
+    ]
+  },
+  {
+    "soc": "11-2021",
+    "title": "Marketing Manager",
+    "median_pay": "$157,000",
+    "outlook": "Faster than average",
+    "summary": "Plans and directs marketing policies and programs; identifies potential markets.",
+    "traits": [
+      "Marketing Sense",
+      "Strategic Thinking",
+      "Creative",
+      "Communication",
+      "Leadership",
+      "Project Management",
+      "Analytics",
+      "Negotiation",
+      "Presentation",
+      "Networking",
+      "Data Literacy"
+    ]
+  },
+  {
+    "soc": "15-1212",
+    "title": "Information Security Analyst",
+    "median_pay": "$120,000",
+    "outlook": "Much faster than average",
+    "summary": "Plans and carries out security measures to protect an organization\u2019s computer networks and systems.",
+    "traits": [
+      "Security Awareness",
+      "Analytical",
+      "Risk Assessment",
+      "Compliance Focus",
+      "Problem-Solving",
+      "Documentation",
+      "Communication",
+      "Systems Thinking",
+      "Technical Aptitude",
+      "Process Improvement"
+    ]
+  }
+]

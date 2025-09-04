@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NAVI • Next Steps</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="shared.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="NOVA NAVI logo" />
+      <div>
+        <div class="badge">Step 3</div>
+        <h1>NAVI: Email, Example Résumé & ProSuite</h1>
+        <p class="lead">We’ll generate a tailored résumé draft based on your selected role and traits.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Your Selection</h3>
+        <p class="help" id="choiceBox">Loading…</p>
+        <hr>
+        <h3>Your Info</h3>
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="First Last" />
+        <div style="height:8px"></div>
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+        <div class="controls">
+          <button class="btn" id="saveEmail">Save Email (CSV)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Résumé Draft</h3>
+        <p class="help">Click generate to preview. Use your browser’s Print → Save as PDF to export.</p>
+        <div class="controls">
+          <button class="btn btn-green" id="genResume">Generate</button>
+          <button class="btn" id="printResume">Print / Save PDF</button>
+        </div>
+        <div id="resume" class="card" style="box-shadow:none;border:1px dashed #d8e7df;"></div>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="card">
+      <h3>NAVI ProSuite</h3>
+      <p class="lead">Level up with done‑for‑you career assets and coaching.</p>
+      <div class="controls">
+        <button class="btn btn-green">Get ProSuite</button>
+        <button class="btn btn-green">See Examples</button>
+        <button class="btn btn-green">Book a Session</button>
+      </div>
+      <p class="help">These green buttons are ready for linking to your checkout or booking pages.</p>
+    </div>
+
+    <div class="footer no-print">
+      <button class="btn" onclick="NN.nav('purpose.html')">Back</button>
+      <button class="btn btn-green" onclick="alert('All done! You can deploy this now.')">Finish</button>
+    </div>
+  </div>
+
+  <script>
+  function csvDownload(filename, rows) {
+    const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+
+  function makeResumeHTML(name, email, role, traits) {
+    const bullets = [
+      "Delivered measurable results leveraging top strengths and role‑aligned skills.",
+      "Collaborated across teams; communicated clearly with stakeholders and leadership.",
+      "Improved processes using data, quality methods, and continuous improvement mindset."
+    ];
+    const traitList = traits.slice(0,8).map(t=>"<li>"+t+"</li>").join("");
+    const bulletList = bullets.map(b=>"<li>"+b+"</li>").join("");
+    return \`
+      <div>
+        <h2 style="margin:0 0 6px;color:#063;">\${name || 'Your Name'}</h2>
+        <div style="color:#567;">\${email || 'email@example.com'} • \${role.title}</div>
+        <hr>
+        <h3 style="margin:6px 0;color:#0a7;">Professional Summary</h3>
+        <p>\${role.summary}</p>
+        <h3 style="margin:6px 0;color:#0a7;">Core Strengths</h3>
+        <ul>\${traitList}</ul>
+        <h3 style="margin:6px 0;color:#0a7;">Selected Achievements</h3>
+        <ul>\${bulletList}</ul>
+        <h3 style="margin:6px 0;color:#0a7;">Details</h3>
+        <p>SOC \${role.soc} • Median Pay \${role.median_pay} • Outlook \${role.outlook}</p>
+      </div>\`;
+  }
+
+  async function init() {
+    const role = NN.loadState('nn_choice');
+    const traits = NN.loadState('nn_traits', []);
+    const choiceBox = document.getElementById('choiceBox');
+    if (role) {
+      choiceBox.textContent = role.title + " — SOC " + role.soc;
+    } else {
+      choiceBox.textContent = "No role selected yet.";
+    }
+
+    document.getElementById('saveEmail').addEventListener('click', () => {
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      csvDownload('navi_emails.csv', [["name","email"], [name, email]]);
+    });
+
+    document.getElementById('genResume').addEventListener('click', () => {
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const resume = document.getElementById('resume');
+      const roleData = role || {title:"(Role)", summary:"", soc:"", median_pay:"", outlook:""};
+      resume.innerHTML = makeResumeHTML(name, email, roleData, traits);
+    });
+
+    document.getElementById('printResume').addEventListener('click', ()=>window.print());
+  }
+  init();
+  </script>
+</body>
+</html>

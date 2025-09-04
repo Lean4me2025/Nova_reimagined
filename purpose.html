@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOVA • Your Matches</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="shared.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="NOVA NAVI logo" />
+      <div>
+        <div class="badge">Step 2</div>
+        <h1>Your Purpose Signal & Matches</h1>
+        <p class="lead">Based on your traits, here are strong-fit roles. Choose one to carry into NAVI.</p>
+      </div>
+    </div>
+
+    <div id="results" class="row"></div>
+
+    <div class="footer no-print">
+      <button class="btn" onclick="NN.nav('nova.html')">Back</button>
+      <button class="btn btn-green" id="goNavi" disabled>Continue to NAVI</button>
+    </div>
+  </div>
+
+  <script>
+  let picked = null;
+  async function init() {
+    const picks = NN.loadState('nn_traits', []);
+    const occ = await (await fetch('data/occupations.json')).json();
+    const ranked = NN.score(picks, occ).slice(0, 5);
+    const results = document.getElementById('results');
+    ranked.forEach((o, i) => {
+      const card = document.createElement('div');
+      card.className = 'card result';
+      card.tabIndex = 0;
+      card.innerHTML = \`
+        <div class="result-rank">#\${i+1}</div>
+        <div class="result-body">
+          <h3>\${o.title}</h3>
+          <div class="small">SOC \${o.soc} • Median Pay \${o.median_pay} • Outlook \${o.outlook}</div>
+          <p class="help">\${o.summary}</p>
+          <div class="small">Trait match: \${o.score}</div>
+        </div>\`;
+      card.addEventListener('click', () => select(o, card));
+      card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') select(o,card); });
+      results.appendChild(card);
+    });
+  }
+  function select(o, card) {
+    document.querySelectorAll('.result').forEach(c=>c.style.outline='none');
+    card.style.outline = '3px solid var(--accent-2)';
+    picked = o;
+    NN.saveState('nn_choice', o);
+    document.getElementById('goNavi').disabled = false;
+  }
+  document.getElementById('goNavi').addEventListener('click', ()=>{
+    if (picked) NN.nav('navi.html');
+  });
+  init();
+  </script>
+</body>
+</html>

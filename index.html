@@ -1,40 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>NOVA — Intro</title>
-  <link rel="preload" href="assets/audio/intro.wav" as="audio">
-  <link rel="stylesheet" href="styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOVA • Intro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="shared.js"></script>
 </head>
 <body>
-  <header class="header">
-    <h1>NOVA</h1>
-    <nav class="nav"><a href="traits.html">Skip to Traits</a></nav>
-  </header>
-  <main class="container center">
-    <h2 class="sr-only">Nova — Introduction</h2>
-    <p class="line" data-delay="0">Nova.</p>
-    <p class="line" data-delay="1400">I am here.</p>
-    <p class="line" data-delay="2800">Waiting.</p>
-    <p class="line" data-delay="4200">Listening.</p>
-    <p class="line" data-delay="5600">Calling out.</p>
-    <p class="line" data-delay="7000">This is Nova.</p>
-
-    <div style="margin-top:28px">
-      <button id="playBtn" class="btn" hidden>Play</button>
-      <button id="proceedBtn" class="btn primary" hidden>Proceed</button>
+  <div class="container">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="NOVA NAVI logo" />
+      <div>
+        <div class="badge">Welcome</div>
+        <h1>Welcome to NOVA</h1>
+        <p class="lead">Press play to hear the greeting, then start your journey to discover purpose and next steps with NAVI.</p>
+      </div>
     </div>
 
-    <div id="tapOverlay" class="overlay" hidden aria-hidden="true">
-      <button id="tapStart" class="btn">Tap to start</button>
+    <div class="card">
+      <div class="controls">
+        <button id="playBtn" class="btn btn-green">▶︎ Play Intro</button>
+        <button id="pauseBtn" class="btn">⏸ Pause</button>
+        <label class="vol">Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+      </div>
+      <audio id="introAudio" preload="metadata">
+        <source src="assets/audio/intro.m4a" type="audio/mp4">
+      </audio>
+      <p class="help">Tip: Mobile browsers require a tap to start audio.</p>
     </div>
-    <audio id="introAudio" preload="auto">
-      <source src="assets/audio/intro.wav" type="audio/wav"/>
-      Your browser does not support the audio element.
-    </audio>
-  </main>
-  <footer>© NOVA</footer>
-  <script src="intro.js"></script>
+
+    <div class="footer no-print">
+      <button class="btn btn-outline" onclick="NN.nav('nova.html')">Skip Intro</button>
+      <button class="btn btn-green" onclick="NN.nav('nova.html')">Start NOVA</button>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const audio = document.getElementById('introAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const volume = document.getElementById('volume');
+    playBtn.addEventListener('click', () => audio.play().catch(e=>console.warn(e)));
+    pauseBtn.addEventListener('click', () => audio.pause());
+    volume.addEventListener('input', () => audio.volume = volume.value);
+  });
+  </script>
 </body>
 </html>

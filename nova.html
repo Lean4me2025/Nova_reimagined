@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOVA • Trait Selection</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="shared.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="NOVA NAVI logo" />
+      <div>
+        <div class="badge">Step 1</div>
+        <h1>Select traits that sound like you</h1>
+        <p class="lead">Choose as many as you like. More signals → better matches.</p>
+      </div>
+    </div>
+
+    <div id="traits" class="traits"></div>
+
+    <div class="footer no-print">
+      <button class="btn" onclick="NN.nav('index.html')">Back</button>
+      <button class="btn btn-green" id="continueBtn">See Matches</button>
+    </div>
+  </div>
+
+  <script>
+  async function init() {
+    const res = await fetch('data/traits.json');
+    const traits = await res.json();
+    const wrap = document.getElementById('traits');
+    traits.forEach(t => {
+      const div = document.createElement('label');
+      div.className = 'trait';
+      div.innerHTML = '<input type="checkbox" value="'+t+'"><span>'+t+'</span>';
+      wrap.appendChild(div);
+    });
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      const picks = Array.from(document.querySelectorAll('input[type=checkbox]:checked')).map(i => i.value);
+      NN.saveState('nn_traits', picks);
+      NN.nav('purpose.html');
+    });
+  }
+  init();
+  </script>
+</body>
+</html>
